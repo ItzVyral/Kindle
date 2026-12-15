@@ -6,7 +6,6 @@
 
 <p align="center">
   Lecteur vidéo et visionneuse photo natifs, 100 % Rust, rendus par le GPU.<br>
-  Application sœur de <a href="https://github.com/ItzVyral/rustyfiles">rustyfiles</a>.
 </p>
 
 <p align="center">
