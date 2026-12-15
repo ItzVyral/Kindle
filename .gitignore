@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# Archive de design brute et maquettes SVG lourdes (> 4 Mo, images intégrées).
+# Les PNG de référence et les SVG utiles (logo, icônes) sont versionnés.
+/assets/Untitled.zip
+/assets/design/0*.svg
+
+# Bibliothèques natives déposées localement (voir README)
+/vendor/mpv/*.dll
+/vendor/mpv/*.lib
+
+# Sorties de packaging
+/dist
+*.msi
+*.msix
