@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/design/01 · Accueil.png" width="820" alt="Accueil de Kindle">
+  <img src="docs/screenshots/accueil.png" width="820" alt="Accueil de Kindle">
 </p>
 
 ## Points forts
@@ -24,6 +24,12 @@
 - **Rien n'est activé sans votre accord** : la carte « Configuration rapide » propose chaque intégration, toutes réversibles dans les Paramètres.
 - **Thème éditable** : `kindle.toml` (couleurs, rayons, polices) rechargé à chaud ; option verre dépoli « HyperGlass ».
 - **Barre de titre intégrée** qui conserve les Snap Layouts de Windows 11.
+
+## Captures
+
+| Visionneuse photo | Bibliothèque |
+|---|---|
+| ![Visionneuse photo](docs/screenshots/visionneuse.png) | ![Bibliothèque](docs/screenshots/bibliotheque.png) |
 
 ## Architecture
 
