@@ -15,7 +15,7 @@ rust-version = "1.80"
 kindle-core = { path = "crates/kindle-core" }
 kindle-ui = { path = "crates/kindle-ui" }
 
-iced = { version = "0.13.1", default-features = false, features = ["wgpu", "tiny-skia", "svg", "image", "tokio", "advanced", "lazy"] }
+iced = { version = "0.13.1", default-features = false, features = ["wgpu", "tiny-skia", "svg", "image-without-codecs", "tokio", "advanced", "lazy", "canvas", "multi-window"] }
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "tiff", "ico", "tga", "pnm", "hdr", "qoi", "dds", "rayon"] }
 resvg = "0.42"  # même version que iced_tiny_skia : une seule copie de usvg/fontdb
 serde = { version = "1", features = ["derive"] }

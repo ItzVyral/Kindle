@@ -1,8 +1,14 @@
 ﻿[package]
 name = "kindle-ui"
+description = "Kindle : thème, icônes, styles et widgets GPU (iced/wgpu)"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+license-file.workspace = true
 
 [dependencies]
+kindle-core.workspace = true
 iced.workspace = true
+bytemuck.workspace = true
+parking_lot.workspace = true
+log.workspace = true

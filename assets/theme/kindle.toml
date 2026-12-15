@@ -65,8 +65,8 @@ icon            = 18
 icon_small      = 16
 
 [type]
-family   = "Segoe UI Variable Text"
-display  = "Segoe UI Variable Display"
+family   = "Segoe UI Variable"
+display  = "Segoe UI Variable"
 fallback = "Inter"
 title    = 20      # 20 / 28
 heading  = 16      # 16 / 22
