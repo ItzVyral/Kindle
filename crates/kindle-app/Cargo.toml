@@ -1,8 +1,51 @@
-﻿[package]
+[package]
 name = "kindle-app"
+description = "Kindle — lecteur vidéo et visionneuse photo natifs"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+license-file.workspace = true
+default-run = "kindle"
+
+[[bin]]
+name = "kindle"
+path = "src/main.rs"
 
 [dependencies]
+kindle-core.workspace = true
+kindle-ui.workspace = true
 iced.workspace = true
+image.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+directories.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+rfd = "0.15"
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+trash = "5"
+souvlaki = "0.7"
+interprocess = "2"
+open = "5"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+embed-resource = "2"
+
+[package.metadata.wix]
+upgrade-guid = "5B0C8F1E-6E7A-4E41-9A43-2C7D6F2B9A10"
+path-guid = "9D3B2A64-2F0D-4F0C-8E57-0A9B8E6C4D21"
+license = false
+eula = false
