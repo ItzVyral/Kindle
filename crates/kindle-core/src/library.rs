@@ -88,6 +88,12 @@ pub struct Library {
     conn: Mutex<Connection>,
 }
 
+impl std::fmt::Debug for Library {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Library")
+    }
+}
+
 fn key(path: &Path) -> String {
     path.to_string_lossy().replace('\\', "/")
 }

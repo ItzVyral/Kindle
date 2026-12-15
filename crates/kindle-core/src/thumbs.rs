@@ -36,6 +36,12 @@ pub struct ThumbCache {
     conn: Mutex<Connection>,
 }
 
+impl std::fmt::Debug for ThumbCache {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ThumbCache")
+    }
+}
+
 /// Signature d'un fichier source : (mtime en ms, taille en octets).
 fn signature(path: &Path) -> Option<(i64, i64)> {
     let meta = std::fs::metadata(path).ok()?;
