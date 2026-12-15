@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Installeur MSI de Kindle (WiX Toolset 3).
+
+  Construit par `cargo run -p xtask -- dist` ou par `cargo wix -p kindle-app`.
+  Variables attendues :
+    CargoTargetBinDir  dossier contenant kindle.exe (fourni par cargo-wix)
+    Version            version du paquet (fournie par cargo-wix)
+    MpvDll             (facultatif) chemin de libmpv-2.dll à embarquer
+
+  L'installeur n'active rien à la place de l'utilisateur : associations de
+  fichiers, démarrage avec Windows et verre dépoli se règlent dans l'app,
+  avec consentement, et restent réversibles depuis les Paramètres.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="Kindle"
+           Language="1036"
+           Codepage="1252"
+           Version="$(var.Version)"
+           Manufacturer="ItzVyral"
+           UpgradeCode="5B0C8F1E-6E7A-4E41-9A43-2C7D6F2B9A10">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perUser"
+             InstallPrivileges="limited"
+             Platform="x64"
+             Description="Kindle — lecteur vidéo et visionneuse photo"
+             Manufacturer="ItzVyral"
+             Languages="1036"
+             SummaryCodepage="1252" />
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="Une version plus récente de Kindle est déjà installée." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="KindleIcon" SourceFile="$(sys.SOURCEFILEDIR)..\..\..\assets\logo\kindle.ico" />
+    <Property Id="ARPPRODUCTICON" Value="KindleIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ItzVyral/Kindle" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="MSIINSTALLPERUSER" Value="1" />
+    <Property Id="ALLUSERS" Value="2" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="APPLICATIONFOLDER" Name="Kindle" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+    </Directory>
+
+    <DirectoryRef Id="APPLICATIONFOLDER">
+      <Component Id="MainExecutable" Guid="9D3B2A64-2F0D-4F0C-8E57-0A9B8E6C4D21" Win64="yes">
+        <RegistryValue Root="HKCU" Key="Software\ItzVyral\Kindle" Name="InstallDir"
+                       Type="string" Value="[APPLICATIONFOLDER]" KeyPath="yes" />
+        <File Id="KindleExe" Name="kindle.exe" Source="$(var.CargoTargetBinDir)\kindle.exe" />
+        <File Id="License" Name="LICENSE.md" Source="$(sys.SOURCEFILEDIR)..\..\..\LICENSE.md" />
+        <RemoveFolder Id="RemoveAppFolder" On="uninstall" />
+        <RemoveFolder Id="RemovePrograms" Directory="ProgramsDir" On="uninstall" />
+      </Component>
+      <?ifdef MpvDll ?>
+      <Component Id="Libmpv" Guid="3E1F7C52-8B4A-4D6E-9C21-7F5A0B8D2E43" Win64="yes">
+        <RegistryValue Root="HKCU" Key="Software\ItzVyral\Kindle" Name="Libmpv"
+                       Type="integer" Value="1" KeyPath="yes" />
+        <File Id="LibmpvDll" Name="libmpv-2.dll" Source="$(var.MpvDll)" />
+      </Component>
+      <?endif ?>
+    </DirectoryRef>
+
+    <DirectoryRef Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="B7A41D0C-5E2F-4A86-8D3B-61C9E4F0A275" Win64="yes">
+        <Shortcut Id="KindleShortcut"
+                  Name="Kindle"
+                  Description="Lecteur vidéo et visionneuse photo"
+                  Target="[APPLICATIONFOLDER]kindle.exe"
+                  WorkingDirectory="APPLICATIONFOLDER"
+                  Icon="KindleIcon" />
+        <RegistryValue Root="HKCU" Key="Software\ItzVyral\Kindle" Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="Complete" Title="Kindle" Level="1" Absent="disallow">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <?ifdef MpvDll ?>
+      <ComponentRef Id="Libmpv" />
+      <?endif ?>
+    </Feature>
+
+    <!-- Propose de lancer Kindle à la fin de l'installation. -->
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Lancer Kindle" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#KindleExe]" />
+    <CustomAction Id="LaunchKindle" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
+    <UI>
+      <UIRef Id="WixUI_Minimal" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchKindle">
+        WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed
+      </Publish>
+    </UI>
+    <WixVariable Id="WixUILicenseRtf" Value="$(sys.SOURCEFILEDIR)license.rtf" />
+  </Product>
+</Wix>
