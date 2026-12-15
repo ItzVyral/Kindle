@@ -1,0 +1,85 @@
+# Kindle — jeu de tokens de design.
+#
+# Valeurs relevées dans les maquettes (assets/design/*.png, *.svg) et dans
+# « Export des tokens JSON ». Copiez ce fichier vers
+#   %APPDATA%\ItzVyral\Kindle\config\theme.toml
+# pour tout modifier sans recompiler : Kindle le recharge à chaud.
+# Un fichier partagé avec rustyfiles est aussi reconnu (voir README).
+
+name = "Kindle Sombre"
+
+[color]
+background = "#12141A"   # fond de fenêtre, barre latérale
+surface    = "#1B1E26"   # barre de titre, panneaux, cartes d'accès rapide
+card       = "#20242D"   # onglets, item actif, boutons secondaires
+border     = "#2A2F3A"   # séparateurs 1 px, rails
+text       = "#E8EAEE"
+muted      = "#8E95A3"   # texte secondaire, icônes au repos
+accent     = "#F25F5C"   # corail braise
+hover      = "#FF7A74"
+pressed    = "#D94B48"
+success    = "#4ADE80"
+warning    = "#FBBF24"
+on_accent  = "#12141A"   # texte et icône sur bouton corail (maquettes)
+overlay    = "#12141AE6" # barres flottantes sur la vidéo
+scrim      = "#00000099"
+
+[tag]
+# Couleurs des étiquettes (pastilles de la bibliothèque)
+paysage = "#4ADE80"
+voyage  = "#FBBF24"
+favori  = "#F25F5C"
+bleu    = "#60A5FA"
+violet  = "#A78BFA"
+
+[space]
+xxs = 4
+xs  = 8
+sm  = 12
+md  = 16
+lg  = 20
+xl  = 24
+xxl = 32
+page = 28        # marge intérieure du contenu (224 - 196)
+
+[radius]
+sm   = 8         # miniatures
+md   = 10        # boutons, onglets, items de navigation
+lg   = 12        # cartes, panneaux, zone média
+pill = 999
+
+[size]
+titlebar_height = 48
+sidebar_width   = 196
+sidebar_collapsed_width = 64
+tab_width       = 226
+tab_height      = 32
+nav_item_height = 38
+button_height   = 36
+control_bar_height = 96
+filmstrip_height = 106
+info_panel_width = 246
+thumb_width     = 96
+thumb_height    = 64
+icon            = 18
+icon_small      = 16
+
+[type]
+family   = "Segoe UI Variable Text"
+display  = "Segoe UI Variable Display"
+fallback = "Inter"
+title    = 20      # 20 / 28
+heading  = 16      # 16 / 22
+body     = 14      # 14 / 20
+compact  = 13      # 13 / 18
+caption  = 12      # 12 / 16
+micro    = 11      # 11 / 16
+
+[motion]
+fast  = 120   # réponse des commandes
+base  = 160   # transition d'onglet
+slow  = 200   # ouverture de panneau
+controls_hide_ms = 2000
+
+[icon]
+stroke = 1.5
