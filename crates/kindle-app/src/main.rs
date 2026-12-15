@@ -32,6 +32,8 @@ pub struct Args {
     /// de session et le retour au dossier d'origine.
     pub from: Option<String>,
     pub new_instance: bool,
+    /// `--library <dossier>` : ajoute le dossier à la bibliothèque et l'affiche.
+    pub library: Option<PathBuf>,
 }
 
 impl Args {
@@ -42,6 +44,9 @@ impl Args {
             match a.to_str() {
                 Some("--background") | Some("--minimized") => args.background = true,
                 Some("--new-instance") => args.new_instance = true,
+                Some("--library") => {
+                    args.library = it.next().map(PathBuf::from).map(|p| std::fs::canonicalize(&p).map(strip_verbatim).unwrap_or(p));
+                }
                 Some("--from") => args.from = it.next().and_then(|s| s.into_string().ok()),
                 Some(s) if s.starts_with("--") => log::warn!("option inconnue : {s}"),
                 _ => {

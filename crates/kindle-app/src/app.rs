@@ -117,6 +117,7 @@ pub struct App {
     next_toast: u64,
     pending_open: Vec<PathBuf>,
     resident: bool,
+    pending_library: Option<PathBuf>,
 }
 
 /// Point d'entrée appelé par `main`.
@@ -174,6 +175,7 @@ impl App {
             next_toast: 1,
             pending_open: args.paths.clone(),
             resident: args.background,
+            pending_library: args.library.clone(),
             settings,
         };
         kindle_ui::theme::set_glass(false);
@@ -512,6 +514,10 @@ impl App {
                     if !session.is_empty() && self.pending_open.is_empty() {
                         tasks.push(self.open_paths(session));
                     }
+                }
+                if let Some(folder) = self.pending_library.take() {
+                    self.tabs.navigate(Nav::Library);
+                    tasks.push(self.update(Message::FolderPicked(Some(folder))));
                 }
                 Task::batch(tasks)
             }
