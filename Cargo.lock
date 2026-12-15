@@ -2442,7 +2442,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
 name = "kindle-app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "arboard",
  "directories",
@@ -2465,7 +2465,7 @@ dependencies = [
 
 [[package]]
 name = "kindle-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "directories",
  "image 0.25.10",
@@ -2487,7 +2487,7 @@ dependencies = [
 
 [[package]]
 name = "kindle-ui"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bytemuck",
  "iced",
@@ -5990,7 +5990,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "image 0.25.10",
  "resvg",

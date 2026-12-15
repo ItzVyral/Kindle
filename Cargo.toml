@@ -4,7 +4,7 @@ members = ["crates/kindle-core", "crates/kindle-ui", "crates/kindle-app", "xtask
 default-members = ["crates/kindle-app"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 authors = ["ItzVyral"]
 license-file = "LICENSE.md"

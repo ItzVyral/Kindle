@@ -66,6 +66,8 @@ license-file = "../../LICENSE.md"
 out-dir = "../../target/dist"
 before-packaging-command = "cargo build --release -p kindle-app"
 binaries = [{ path = "kindle", main = true }]
+# Lecture vidéo : libmpv installée à côté de kindle.exe (voir README, vendor/mpv/).
+resources = [{ src = "../../vendor/mpv/libmpv-2.dll", target = "libmpv-2.dll" }]
 
 [package.metadata.packager.nsis]
 installer-mode = "currentUser"

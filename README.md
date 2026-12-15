@@ -95,11 +95,13 @@ Options de ligne de commande :
 
 ### Vidéo : libmpv
 
-La lecture vidéo utilise libmpv, chargée au démarrage de la lecture. Placez `libmpv-2.dll` (build « mpv-dev » x86_64, par exemple celle de shinchiro) :
+La lecture vidéo utilise libmpv, chargée au démarrage de la lecture. L'installeur la fournit déjà. Pour compiler vous-même, placez `libmpv-2.dll` (build « mpv-dev » x86_64, par exemple celle de shinchiro) :
 
 - à côté de `kindle.exe`, ou
 - dans `vendor/mpv/` (pris en compte par `cargo run` et par le packaging), ou
 - n'importe où, en indiquant son chemin dans la variable `KINDLE_LIBMPV`.
+
+Pour obtenir une vidéo de test (mire, bip et sous-titres) sans autre outil : `cargo run -p kindle-core --example sample_video -- mire.mkv`.
 
 Sans libmpv, Kindle fonctionne normalement pour les photos et affiche un message clair à l'ouverture d'une vidéo.
 
