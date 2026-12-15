@@ -1,0 +1,33 @@
+#pragma code_page(65001)
+#include <winver.h>
+
+1 ICON "../../assets/logo/kindle.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040C04B0"
+        BEGIN
+            VALUE "CompanyName",      "ItzVyral"
+            VALUE "FileDescription",  "Kindle"
+            VALUE "FileVersion",      "1.0.0"
+            VALUE "InternalName",     "kindle"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 ItzVyral"
+            VALUE "OriginalFilename", "kindle.exe"
+            VALUE "ProductName",      "Kindle"
+            VALUE "ProductVersion",   "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x040C, 1200
+    END
+END
