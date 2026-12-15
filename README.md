@@ -31,25 +31,25 @@ Le dépôt est un workspace Cargo de trois crates et d'un outil de développemen
 
 ```mermaid
 flowchart LR
-    subgraph app["kindle-app (binaire kindle.exe)"]
-        A[app.rs<br/>état, boucle iced multi-fenêtres]
-        S[screens/<br/>accueil · bibliothèque · photo · vidéo · PiP · paramètres]
-        C[chrome.rs · tabs.rs<br/>barre de titre, onglets, barre latérale]
-        J[jobs.rs · thumbs.rs · bus.rs<br/>travaux asynchrones]
-        P[platform/<br/>Win32 : DWM, Snap, registre, SMTC]
-        I[ipc.rs<br/>instance unique]
+    subgraph app["kindle-app — binaire kindle.exe"]
+        A["app.rs<br/>état, boucle iced multi-fenêtres"]
+        S["screens/<br/>accueil · bibliothèque · photo · vidéo · PiP · paramètres"]
+        C["chrome.rs · tabs.rs<br/>barre de titre, onglets, barre latérale"]
+        J["jobs.rs · thumbs.rs · bus.rs<br/>travaux asynchrones"]
+        P["platform/<br/>Win32 : DWM, Snap, registre, SMTC"]
+        I["ipc.rs<br/>instance unique"]
     end
     subgraph ui["kindle-ui"]
-        T[theme · style · icônes · anim]
-        W[widgets GPU<br/>MediaCanvas (WGSL), SeekBar, Toggle, Histogramme]
+        T["theme · style · icônes · anim"]
+        W["widgets GPU<br/>MediaCanvas (WGSL), SeekBar, Toggle, Histogramme"]
     end
     subgraph core["kindle-core"]
-        D[decode/<br/>raster · SVG · JXL · RAW · WIC]
-        TH[thumbs.rs<br/>cache SQLite sur disque]
-        L[library.rs<br/>SQLite : médias, récents, favoris, étiquettes]
-        F[folder.rs<br/>navigation dans un dossier]
-        V[video/<br/>libmpv chargée dynamiquement]
-        X[exif · histogram · edit · settings · theme]
+        D["decode/<br/>raster · SVG · JXL · RAW · WIC"]
+        TH["thumbs.rs<br/>cache SQLite sur disque"]
+        L["library.rs<br/>SQLite : médias, récents, favoris, étiquettes"]
+        F["folder.rs<br/>navigation dans un dossier"]
+        V["video/<br/>libmpv chargée dynamiquement"]
+        X["exif · histogram · edit · settings · theme"]
     end
     A --> S --> W
     S --> C
