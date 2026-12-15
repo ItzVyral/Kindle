@@ -24,7 +24,6 @@ rusqlite = { version = "0.32", features = ["bundled"] }
 directories = "5"
 log = "0.4"
 thiserror = "1"
-anyhow = "1"
 parking_lot = "0.12"
 bytemuck = { version = "1", features = ["derive"] }
 

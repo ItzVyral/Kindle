@@ -1,10 +1,12 @@
-﻿[package]
+[package]
 name = "kindle-core"
 description = "Kindle : décodage d'images, cache de miniatures, bibliothèque, lecture vidéo (libmpv)"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license-file.workspace = true
+repository.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 image.workspace = true
