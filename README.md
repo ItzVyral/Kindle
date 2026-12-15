@@ -111,6 +111,12 @@ Les tests couvrent notamment le cache de miniatures (invalidation sur modificati
 
 ## Installeur
 
+Téléchargez `Kindle_<version>_x64-setup.exe` depuis les [releases](https://github.com/ItzVyral/Kindle/releases) (installation par utilisateur, sans droits administrateur).
+
+Pour le construire : `cargo install cargo-packager` puis `cargo packager -p kindle-app --release`.
+
+Variante MSI (WiX Toolset 3) :
+
 ```powershell
 cargo run -p xtask -- dist
 ```

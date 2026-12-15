@@ -51,3 +51,23 @@ upgrade-guid = "5B0C8F1E-6E7A-4E41-9A43-2C7D6F2B9A10"
 path-guid = "9D3B2A64-2F0D-4F0C-8E57-0A9B8E6C4D21"
 license = false
 eula = false
+
+# Installeur « -setup.exe » (NSIS) : cargo packager -p kindle-app --release
+[package.metadata.packager]
+product-name = "Kindle"
+identifier = "com.itzvyral.kindle"
+publisher = "ItzVyral"
+homepage = "https://github.com/ItzVyral/Kindle"
+description = "Lecteur vidéo et visionneuse photo natifs"
+category = "Video"
+formats = ["nsis"]
+icons = ["../../assets/logo/kindle.ico", "../../assets/logo/kindle-256.png"]
+license-file = "../../LICENSE.md"
+out-dir = "../../target/dist"
+before-packaging-command = "cargo build --release -p kindle-app"
+binaries = [{ path = "kindle", main = true }]
+
+[package.metadata.packager.nsis]
+installer-mode = "currentUser"
+languages = ["French"]
+compression = "lzma"
