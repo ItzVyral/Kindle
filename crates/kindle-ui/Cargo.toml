@@ -1,0 +1,8 @@
+﻿[package]
+name = "kindle-ui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+iced.workspace = true

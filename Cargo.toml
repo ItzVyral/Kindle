@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = ["crates/kindle-core", "crates/kindle-ui", "crates/kindle-app", "xtask"]
+default-members = ["crates/kindle-app"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["ItzVyral"]
+license-file = "LICENSE.md"
+repository = "https://github.com/ItzVyral/Kindle"
+rust-version = "1.80"
+
+[workspace.dependencies]
+kindle-core = { path = "crates/kindle-core" }
+kindle-ui = { path = "crates/kindle-ui" }
+
+iced = { version = "0.13.1", default-features = false, features = ["wgpu", "tiny-skia", "svg", "image", "tokio", "advanced", "lazy"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "tiff", "ico", "tga", "pnm", "hdr", "qoi", "dds", "rayon"] }
+resvg = "0.42"  # même version que iced_tiny_skia : une seule copie de usvg/fontdb
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+directories = "5"
+log = "0.4"
+thiserror = "1"
+anyhow = "1"
+parking_lot = "0.12"
+bytemuck = { version = "1", features = ["derive"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+opt-level = 3
+strip = true
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 2

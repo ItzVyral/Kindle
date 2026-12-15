@@ -1,0 +1,8 @@
+﻿[package]
+name = "kindle-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+iced.workspace = true
